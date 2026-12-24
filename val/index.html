@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La casita de Val</title>
+<meta name="claude:search" content="Un regalo de Navidad interactivo: una casita de jengibre en tonos pastel que se explora tocando sus cuartos. Cada objeto prende una luz y abre un recuerdo o un juego, como decorar una casita, girar una ruleta o sacar vales de un frasco, con fotos y videos. Al prender las ocho luces se abre la puerta.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#bcd8f6">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Nunito:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div id="regalo" class="regalo">
+  <i class="tapa izq"></i><i class="tapa der"></i>
+  <div class="etiqueta">
+    <p>Para</p>
+    <h2>Val</h2>
+    <p>De alguien igual de rarito que tú</p>
+    <button id="abrir" class="btn">Abrir regalo</button>
+    <small>Tiene música bajita</small>
+  </div>
+</div>
+
+<div id="nieve" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <h1>La casita de Val</h1>
+    <p id="estado" aria-live="polite">Toca lo que veas en la casita. Cada cosa prende una luz.</p>
+  </header>
+
+  <svg id="casa" viewBox="0 0 600 780" role="group" aria-label="Casita de jengibre por dentro">
+    <defs>
+      <linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0a472"/><stop offset="1" stop-color="#bd7a49"/></linearGradient>
+      <linearGradient id="noche" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4d4186"/><stop offset="1" stop-color="#8b6fb5"/></linearGradient>
+      <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#d7ecff" stop-opacity=".6"/></linearGradient>
+      <clipPath id="cEspejo"><ellipse cx="144" cy="424" rx="43" ry="50"/></clipPath>
+      <clipPath id="cVentana"><circle cx="300" cy="266" r="47"/></clipPath>
+    </defs>
+
+    <ellipse cx="300" cy="744" rx="292" ry="24" fill="#c3b3e6" opacity=".7"/>
+
+    <!-- chimenea -->
+    <path d="M428 210V112h56v154z" fill="#c98853"/><path d="M466 112h18v154l-18-18z" fill="#a4643a"/>
+    <path d="M420 118c0-20 12-24 36-24s36 4 36 24c0 9-9 10-12 3-3 11-14 10-16 0-4 13-16 12-18 0-3 9-13 9-15-1-3 7-11 6-11-2z" fill="#fff"/>
+    <path class="humo" d="M456 78c-14-10-20-17-15-25 4-6 12-5 15 2 3-7 11-8 15-2 5 8-1 15-15 25z" fill="#fff"/>
+    <path class="humo b" d="M488 40c-9-7-13-11-10-16 3-4 8-3 10 1 2-4 7-5 10-1 3 5-1 9-10 16z" fill="#fff"/>
+
+    <!-- cuerpo -->
+    <path d="M50 340 300 100l250 240v400H50z" fill="url(#pan)"/>
+    <path d="M528 340h22v400h-22z" fill="#a4643a" opacity=".55"/>
+    <path d="M300 160 478 338H122z" fill="#d9ccf6"/>
+    <g class="pared">
+      <path d="M74 352h148v168H74z" fill="#cbe4fb"/><path d="M74 462h148v58H74z" fill="#b3d5f6"/>
+      <path d="M232 352h152v168H232z" fill="#ffd3e0"/><path d="M232 500h152v20H232z" fill="#f6b3c8"/>
+      <path d="M394 352h132v168H394z" fill="#e1d3fa"/><path d="M394 500h132v20H394z" fill="#c9b4ef"/>
+      <path d="M74 536h186v188H74z" fill="#ffdcc5"/><path d="M74 700h186v24H74z" fill="#f3b893"/>
+      <path d="M270 536h80v188h-80z" fill="#ffe9f0"/><path d="M270 710h80v14h-80z" fill="#f6b3c8"/>
+      <path d="M360 536h166v188H360z" fill="#fff0bd"/><path d="M360 700h166v24H360z" fill="#f2d68a"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="7" stroke-dasharray="0 11">
+      <path d="M62 344h476M62 528h476M62 732h476M62 352v376M538 352v376"/>
+    </g>
+    <!-- regalitos del ático -->
+    <path d="M176 306h38v32h-38z" fill="#ffb7cb"/><path d="M191 306h8v32h-8z" fill="#c42f68"/><path d="M195 306c-14-2-16-14-6-13 5 1 6 8 6 13 0-5 1-12 6-13 10-1 8 11-6 13z" fill="#c42f68"/>
+    <path d="M388 312h42v26h-42z" fill="#bcdcf8"/><path d="M388 321h42v7h-42z" fill="#fff"/><path d="M394 288h28v24h-28z" fill="#ffe08c"/><path d="M405 288h6v24h-6z" fill="#fff"/>
+
+    <!-- techo -->
+    <path d="M22 358 300 86l278 272" fill="none" stroke="#a4643a" stroke-width="46" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M22 350 300 78l278 272" fill="none" stroke="#fff" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M22 354 300 82" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-dasharray="0 29.9"/>
+    <path d="M578 354 300 82" fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round" stroke-dasharray="0 29.9"/>
+    <g id="gomitas"></g>
+    <g id="luces"></g>
+
+    <!-- ventana -->
+    <g class="cosa" data-a="ventana"><circle cx="300" cy="266" r="57" fill="#fff"/><circle cx="300" cy="266" r="47" fill="url(#noche)"/>
+      <g clip-path="url(#cVentana)"><circle cx="322" cy="246" r="13" fill="#fff0bd"/><circle cx="328" cy="241" r="11" fill="#5b4b93"/>
+      <g fill="#fff3c4"><circle cx="274" cy="246" r="3"/><circle cx="288" cy="232" r="2"/><circle cx="268" cy="278" r="2.4"/><circle cx="318" cy="284" r="3"/><circle cx="334" cy="272" r="2"/><circle cx="286" cy="294" r="2.4"/></g></g>
+      <path d="M300 219v94M253 266h94" stroke="#fff" stroke-width="6"/><circle cx="300" cy="266" r="57" fill="none" stroke="#f6a9c1" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 14.92"/></g>
+
+    <!-- espejo -->
+    <g class="cosa" data-a="espejo"><path d="M80 360h128v158H80z" fill="transparent"/>
+      <ellipse cx="144" cy="424" rx="51" ry="58" fill="#f48fb0"/><ellipse cx="144" cy="424" rx="43" ry="50" fill="#eef7ff"/>
+      <g clip-path="url(#cEspejo)"><g id="mEspejo" transform="translate(144 424) scale(.9)"></g></g>
+      <path d="M112 402c4-12 10-18 18-22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M102 490h84c0 16-12 22-26 22h-32c-14 0-26-6-26-22z" fill="#fff"/><path d="M134 510h20v10h-20z" fill="#dfeaf6"/><path d="M92 492h12v-14h-12zM186 492h12v-18h-12z" fill="#c9b4ef"/></g>
+
+    <!-- fotos -->
+    <g class="cosa" data-a="fotos"><path d="M236 356h144v160H236z" fill="transparent"/>
+      <path d="M236 366c44 18 100 18 144 0" fill="none" stroke="#fff" stroke-width="4"/>
+      <g transform="translate(270 414) rotate(-6)"><path d="M-27-32h54v66h-54z" fill="#fff"/><path d="M-21-26h42v42h-42z" fill="#a9d1f5"/><path d="M0 8c-12-9-15-14-11-20 3-4 9-4 11 1 2-5 8-5 11-1 4 6 1 11-11 20z" fill="#fff"/></g>
+      <g transform="translate(342 410) rotate(5)"><path d="M-27-32h54v66h-54z" fill="#fff"/><path d="M-21-26h42v42h-42z" fill="#ffe08c"/><path d="M-13 14V-4L0-16 13-4v18z" fill="#c98553"/><path d="M-17-2 0-18 17-2" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+      <g transform="translate(306 472) rotate(-2)"><path d="M-27-30h54v62h-54z" fill="#fff"/><path d="M-21-24h42v39h-42z" fill="#f7a8c1"/><circle cx="-7" cy="-4" r="9" fill="#c98553"/><circle cx="8" cy="-4" r="9" fill="#dba06f"/><path d="M-17 15c0-14 34-14 34 0z" fill="#fff"/></g></g>
+
+    <!-- ruleta -->
+    <g class="cosa" data-a="ruleta"><path d="M400 356h122v162H400z" fill="transparent"/>
+      <path d="m461 440-34 78M461 440l34 78" stroke="#a4643a" stroke-width="9" stroke-linecap="round"/><circle cx="461" cy="424" r="55" fill="#fff"/><g id="mRuleta" transform="translate(461 424)"></g><path d="m461 380-9-19h18z" fill="#c42f68"/></g>
+
+    <!-- tele -->
+    <g class="cosa" data-a="tele"><path d="M94 548h146v82H94z" fill="#6a4a7c" /><path d="M101 555h132v68H101z" fill="#bcdcf8"/><path d="M101 600c30-20 52-16 72-4 22-14 42-14 60-2v29H101z" fill="#d9ccf6"/><circle cx="206" cy="574" r="10" fill="#fff3c4"/><circle cx="167" cy="590" r="17" fill="#fff"/><path d="m162 581 15 9-15 9z" fill="#c42f68"/></g>
+    <!-- sofá -->
+    <g class="cosa" data-a="sofa"><path d="M88 640h158v80H88z" fill="transparent"/>
+      <rect x="96" y="644" width="142" height="62" rx="18" fill="#f48fb0"/>
+      <g id="mSofa"></g>
+      <path d="M112 690h110v20H112z" fill="#ffb7cb"/><rect x="82" y="668" width="32" height="48" rx="14" fill="#f7a8c1"/><rect x="220" y="668" width="32" height="48" rx="14" fill="#e77d9f"/><path d="M128 684c26-8 52-8 78 0v26h-78z" fill="#bcdcf8"/><path d="M128 696h78M154 680v30M180 680v30" stroke="#fff" stroke-width="3"/></g>
+
+    <!-- puerta -->
+    <g class="cosa puerta" data-a="puerta"><path d="M276 724V592c0-46 68-46 68 0v132z" fill="#fff"/>
+      <path d="M282 724V594c0-36 56-36 56 0v130z" fill="#fff3c4"/>
+      <g class="hoja"><path d="M282 724V594c0-36 56-36 56 0v130z" fill="#e2648f"/><path d="M328 724V576c7 4 10 10 10 18v130z" fill="#c42f68"/><path d="M308 622c-15-11-19-18-14-25 4-6 12-5 14 1 2-6 10-7 14-1 5 7 1 14-14 25z" fill="#fff3c4"/><path d="M292 642h32v26h-32zM292 678h32v34h-32z" fill="#f48fb0"/><circle cx="328" cy="674" r="5" fill="#ffe08c"/></g></g>
+
+    <!-- cocina -->
+    <path d="M374 566h138v7H374z" fill="#c98553"/><path d="M382 546h20v20h-20zM408 550h16v16h-16z" fill="#bcdcf8"/><path d="M434 542h24v24h-24z" fill="#ffb7cb"/>
+    <path d="M364 654h158v68H364z" fill="#f7a8c1"/><path d="M360 646h166v12H360z" fill="#fff"/><path d="M374 668h64v46h-64zM448 668h64v46h-64z" fill="#fff" opacity=".55"/><circle cx="430" cy="690" r="4" fill="#c42f68"/><circle cx="456" cy="690" r="4" fill="#c42f68"/>
+    <g class="cosa" data-a="jengibre"><path d="M366 576h84v74h-84z" fill="transparent"/><path d="M380 646v-32l28-26 28 26v32z" fill="#c98553"/><path d="M374 618l34-32 34 32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M400 646v-18c0-10 16-10 16 0v18z" fill="#c42f68"/><circle cx="390" cy="630" r="4" fill="#ffe08c"/><circle cx="426" cy="630" r="4" fill="#bcdcf8"/><circle cx="408" cy="610" r="4" fill="#ffb7cb"/><path d="M370 648h76" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>
+    <g class="cosa" data-a="frasco"><path d="M456 576h66v74h-66z" fill="transparent"/><path d="M466 598h48v40c0 6-4 9-9 9h-30c-5 0-9-3-9-9z" fill="#fff" opacity=".9"/><g stroke-linejoin="round" stroke-width="3"><path d="m472 628 14-6 4 12-14 6z" fill="#f48fb0"/><path d="m490 616 14 4-4 12-14-4z" fill="#a9d1f5"/><path d="m494 632 14-4 2 12-14 2z" fill="#ffe08c"/><path d="m472 610 14 2-2 10-14-2z" fill="#c9b4ef"/></g><path d="M466 598h48v40c0 6-4 9-9 9h-30c-5 0-9-3-9-9z" fill="none" stroke="#a9d1f5" stroke-width="4"/><rect x="462" y="586" width="56" height="13" rx="5" fill="#c42f68"/></g>
+
+    <!-- afuera -->
+    <g id="bastones"></g>
+    <path d="M-1400 752H-20c40-26 80-14 110-10 70 8 120-6 210-4s140 12 210 2c40-6 70-8 110 12h1400v1400h-3020z" fill="#fff"/>
+  </svg>
+
+  <div class="abajo">
+  <nav id="lista" aria-label="Cosas de la casita"></nav>
+  <footer><button id="musica" class="btn claro" aria-pressed="false">Poner música</button><button id="otra" class="btn claro">Apagar las luces y empezar de nuevo</button></footer>
+  </div>
+</main>
+
+<dialog id="panel" aria-labelledby="titulo"><div class="barra"><h2 id="titulo"></h2><button id="cerrar" class="btn claro">Cerrar</button></div><div id="cuerpo"></div></dialog>
+
+<dialog id="visor" aria-labelledby="pie"><div id="marco"></div><h3 id="pie"></h3><div class="fila"><button class="btn claro" id="vAnt">Anterior</button><button class="btn" id="vCerrar">Cerrar</button><button class="btn claro" id="vSig">Siguiente</button></div></dialog>
+
+<script src="textos.js"></script>
+<script src="casita.js"></script>
+</body>
+</html>

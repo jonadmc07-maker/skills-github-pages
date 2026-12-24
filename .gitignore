@@ -36,3 +36,7 @@
 ehthumbs.db
 Thumbs.db
 
+
+# Fotos, videos y textos personales: no van en un repositorio publico
+val/fotos/
+val/textos.js
